@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UpLife Sistemas | Gestão Empresarial, E-commerce e Desenvolvimento de Sites</title>
+  <meta name="description" content="A UpLife Sistemas desenvolve sistemas próprios de gestão empresarial (ERP), gestão de e-commerce e marketplaces e sites profissionais para impulsionar seu negócio." />
+
+  <!-- Tipografia moderna: Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuração de Design Tokens da Marca UpLife Sistemas -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            uplife: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#0f172a',
+            },
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+            'glow': '0 12px 32px -4px rgba(37, 99, 235, 0.25)',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(14px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.45s ease-out forwards',
+            'float-slow': 'floatSlow 5s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-uplife-500 selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 1: HEADER FIXO E RESPONSIVO                                     -->
+  <!-- ===================================================================== -->
+  <header id="main-header" class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logotipo UpLife Sistemas -->
+        <button type="button" onclick="navigateTo('home', 'top')" class="flex items-center gap-3 group focus:outline-none rounded-xl p-1 -ml-1">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-uplife-600 via-uplife-500 to-sky-500 flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
+            <!-- Ícone geométrico representando crescimento e tecnologia -->
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3L4 8.5V15.5L12 21L20 15.5V8.5L12 3Z" class="opacity-40" />
+              <path d="M8 14L12 10L16 14" />
+              <path d="M12 10V17" />
+              <circle cx="12" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="text-left leading-tight">
+            <span class="block text-xl font-extrabold tracking-tight text-slate-900">Up<span class="text-uplife-600">Life</span></span>
+            <span class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">Sistemas</span>
+          </div>
+        </button>
+
+        <!-- Menu de Navegação Desktop -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Navegação principal">
+          <button type="button" onclick="navigateTo('home', 'top')" data-nav="home" class="nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-uplife-600 hover:bg-uplife-50/70 transition-colors">
+            Início
+          </button>
+
+          <!-- Dropdown de Soluções -->
+          <div class="relative group" id="solutions-dropdown-wrapper">
+            <button type="button" onclick="toggleDesktopDropdown()" aria-expanded="false" id="solutions-dropdown-btn" data-nav="solutions" class="nav-link inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-uplife-600 hover:bg-uplife-50/70 transition-colors">
+              <span>Soluções</span>
+              <svg id="solutions-chevron" class="w-4 h-4 text-slate-400 transition-transform duration-200 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Menu Suspenso das Soluções -->
+            <div id="solutions-dropdown-menu" class="hidden group-hover:block absolute left-0 top-full pt-2 w-80 z-50">
+              <div class="bg-white rounded-2xl shadow-soft border border-slate-200/90 p-2 space-y-1">
+                <button type="button" onclick="navigateTo('ecommerce')" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-uplife-50 transition-colors group/item">
+                  <div class="w-10 h-10 rounded-xl bg-uplife-50 text-uplife-600 flex items-center justify-center shrink-0 group-hover/item:bg-uplife-600 group-hover/item:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900 group-hover/item:text-uplife-700">Gestão de E-commerce</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Mercado Livre, Shopee, estoque unificado e expedição ágil.</p>
+                  </div>
+                </button>
+
+                <button type="button" onclick="navigateTo('empresarial')" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-uplife-50 transition-colors group/item">
+                  <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 group-hover/item:bg-sky-600 group-hover/item:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900 group-hover/item:text-uplife-700">Gestão Empresarial (ERP)</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Financeiro, fiscal, vendas, PDV e controle completo.</p>
+                  </div>
+                </button>
+
+                <button type="button" onclick="navigateTo('sites')" class="w-full text-left flex items-start gap-3 p-3 rounded-xl hover:bg-uplife-50 transition-colors group/item">
+                  <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 group-hover/item:bg-indigo-600 group-hover/item:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-900 group-hover/item:text-uplife-700">Desenvolvimento de Sites</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Sites institucionais, lojas virtuais e landing pages.</p>
+                  </div>
+                </button>
+
+                <div class="border-t border-slate-100 pt-1 mt-1">
+                  <button type="button" onclick="navigateTo('home', 'solucoes')" class="w-full text-center py-2 text-xs font-semibold text-uplife-600 hover:bg-slate-50 rounded-xl transition-colors">
+                    Ver visão geral das soluções →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="navigateTo('home', 'sobre')" data-nav="sobre" class="nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-uplife-600 hover:bg-uplife-50/70 transition-colors">
+            Sobre nós
+          </button>
+
+          <button type="button" onclick="navigateTo('home', 'portfolio')" data-nav="portfolio" class="nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-uplife-600 hover:bg-uplife-50/70 transition-colors">
+            Portfólio
+          </button>
+
+          <button type="button" onclick="navigateTo('home', 'contato')" data-nav="contato" class="nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:text-uplife-600 hover:bg-uplife-50/70 transition-colors">
+            Contato
+          </button>
+        </nav>
+
+        <!-- Botão de Destaque Desktop + Botão Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="openSpecialistModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white text-sm font-semibold shadow-glow transition-all hover:-translate-y-0.5 active:translate-y-0">
+            <span>Fale com um especialista</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+
+          <!-- Botão Hamburguer Mobile -->
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Abrir menu de navegação" aria-expanded="false" class="lg:hidden p-3 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors">
+            <svg id="icon-menu-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Responsivo -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-200 shadow-xl">
+      <div class="px-4 pt-3 pb-6 space-y-1.5 max-h-[82vh] overflow-y-auto">
+        <button type="button" onclick="navigateTo('home', 'top'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-800 hover:bg-uplife-50 hover:text-uplife-600 transition-colors">
+          Início
+        </button>
+
+        <!-- Submenu Soluções Mobile -->
+        <div class="rounded-xl bg-slate-50/80 p-2 space-y-1">
+          <p class="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-400">Nossas Soluções</p>
+          <button type="button" onclick="navigateTo('ecommerce'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-uplife-600 transition-colors flex items-center justify-between">
+            <span>Gestão de E-commerce</span>
+            <span class="text-uplife-500">→</span>
+          </button>
+          <button type="button" onclick="navigateTo('empresarial'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-uplife-600 transition-colors flex items-center justify-between">
+            <span>Gestão Empresarial (ERP)</span>
+            <span class="text-uplife-500">→</span>
+          </button>
+          <button type="button" onclick="navigateTo('sites'); closeMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-white hover:text-uplife-600 transition-colors flex items-center justify-between">
+            <span>Desenvolvimento de Sites</span>
+            <span class="text-uplife-500">→</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="navigateTo('home', 'sobre'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-800 hover:bg-uplife-50 hover:text-uplife-600 transition-colors">
+          Sobre nós
+        </button>
+        <button type="button" onclick="navigateTo('home', 'portfolio'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-800 hover:bg-uplife-50 hover:text-uplife-600 transition-colors">
+          Portfólio
+        </button>
+        <button type="button" onclick="navigateTo('home', 'contato'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-medium text-slate-800 hover:bg-uplife-50 hover:text-uplife-600 transition-colors">
+          Contato
+        </button>
+
+        <div class="pt-3">
+          <button type="button" onclick="closeMobileMenu(); openSpecialistModal();" class="w-full py-3.5 px-5 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white font-semibold text-center shadow-glow transition-colors">
+            Fale com um especialista
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Espaçador para o Header Fixo -->
+  <div class="h-20"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW PRINCIPAL: PÁGINA INICIAL (HOME)                                 -->
+  <!-- ===================================================================== -->
+  <main id="view-home" class="page-view">
+
+    <!-- SEÇÃO 2: HERO (APRESENTAÇÃO PRINCIPAL) -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+      <!-- Elementos visuais sutis de fundo -->
+      <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 bg-uplife-100/70 rounded-full blur-3xl opacity-70"></div>
+      <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 bg-sky-100/60 rounded-full blur-3xl opacity-70"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Coluna Esquerda: Mensagem Principal e CTAs -->
+          <div class="lg:col-span-6 space-y-7 animate-fade-up">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-uplife-50 border border-uplife-200/80 text-uplife-700 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-uplife-600 animate-pulse"></span>
+              <span>Sistemas Próprios • Gestão • E-commerce • Web</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+              Tecnologia que transforma <span class="text-transparent bg-clip-text bg-gradient-to-r from-uplife-600 to-sky-500">negócios em oportunidades.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              Desenvolvemos sistemas inteligentes, soluções de gestão e sites profissionais para digitalizar processos, escalar vendas em marketplaces e dar mais controle e previsibilidade ao crescimento da sua empresa.
+            </p>
+
+            <!-- Ações Principais -->
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+              <button type="button" onclick="openSpecialistModal()" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white font-semibold text-base shadow-glow transition-all hover:-translate-y-0.5">
+                <span>Fale com um especialista</span>
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </button>
+
+              <button type="button" onclick="scrollToSection('solucoes')" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-base transition-all">
+                <span>Conhecer soluções</span>
+              </button>
+            </div>
+
+            <!-- Indicadores de Confiança -->
+            <div class="pt-4 border-t border-slate-200/80 grid grid-cols-3 gap-4 sm:gap-6">
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-slate-900">100%</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Tecnologia própria</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-slate-900">99,9%</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Estabilidade em nuvem</p>
+              </div>
+              <div>
+                <p class="text-2xl sm:text-3xl font-extrabold text-slate-900">Full</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Suporte consultivo</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Painel Interativo UpLife Cloud (Demonstração Visual do Produto) -->
+          <div class="lg:col-span-6">
+            <div class="relative bg-white rounded-3xl border border-slate-200/90 shadow-soft p-4 sm:p-6">
+              <!-- Barra Superior da Janela do Sistema -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-slate-200"></span>
+                  <span class="w-3 h-3 rounded-full bg-slate-200"></span>
+                  <span class="w-3 h-3 rounded-full bg-slate-200"></span>
+                  <span class="ml-2 text-xs font-semibold text-slate-500">UpLife Cloud • Painel Unificado</span>
+                </div>
+
+                <!-- Alternador Interativo entre E-commerce e ERP -->
+                <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+                  <button type="button" id="hero-tab-ecom" onclick="switchHeroDemo('ecom')" class="px-3 py-1.5 rounded-lg bg-white text-uplife-600 shadow-sm transition-all">
+                    E-commerce
+                  </button>
+                  <button type="button" id="hero-tab-erp" onclick="switchHeroDemo('erp')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all">
+                    Gestão ERP
+                  </button>
+                </div>
+              </div>
+
+              <!-- Conteúdo Demo 1: Painel de Gestão de E-commerce -->
+              <div id="hero-demo-ecom" class="pt-5 space-y-5">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-uplife-50/70 border border-uplife-100">
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-uplife-700">Pedidos Hoje</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-1">184</p>
+                    <span class="inline-flex items-center text-[11px] font-semibold text-emerald-600 mt-1">+24% vs ontem</span>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Faturamento Dia</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-1">R$ 28,4k</p>
+                    <span class="inline-flex items-center text-[11px] font-semibold text-emerald-600 mt-1">Sincronizado</span>
+                  </div>
+                  <div class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">NF-e & Etiquetas</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-1">100%</p>
+                    <span class="inline-flex items-center text-[11px] font-semibold text-uplife-600 mt-1">Emissão em lote</span>
+                  </div>
+                </div>
+
+                <!-- Canais Conectados -->
+                <div class="rounded-2xl border border-slate-200/80 p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Canais Integrados em Tempo Real</span>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
+                      <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Online
+                    </span>
+                  </div>
+
+                  <div class="space-y-2.5">
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-extrabold text-xs flex items-center justify-center">ML</div>
+                        <div>
+                          <p class="text-sm font-semibold text-slate-800">Mercado Livre Full & Flex</p>
+                          <p class="text-xs text-slate-500">98 pedidos • Estoque atualizado agora</p>
+                        </div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold">Ativo</span>
+                    </div>
+
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-orange-100 text-orange-700 font-extrabold text-xs flex items-center justify-center">SH</div>
+                        <div>
+                          <p class="text-sm font-semibold text-slate-800">Shopee Oficial</p>
+                          <p class="text-xs text-slate-500">54 pedidos • Etiquetas geradas</p>
+                        </div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold">Ativo</span>
+                    </div>
+
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-uplife-100 text-uplife-700 font-extrabold text-xs flex items-center justify-center">WEB</div>
+                        <div>
+                          <p class="text-sm font-semibold text-slate-800">Loja Própria + Loja Física</p>
+                          <p class="text-xs text-slate-500">32 pedidos • Estoque unificado</p>
+                        </div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-lg bg-uplife-50 text-uplife-700 text-xs font-semibold">Integrado</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Conteúdo Demo 2: Painel de Gestão Empresarial (ERP) -->
+              <div id="hero-demo-erp" class="hidden pt-5 space-y-5">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-uplife-50/70 border border-uplife-100">
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-uplife-700">Fluxo de Caixa</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-1">R$ 142k</p>
+                    <span class="inline-flex items-center text-[11px] font-semibold text-emerald-600 mt-1">Saldo positivo</span>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Contas a Receber</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-1">R$ 64,2k</p>
+                    <span class="inline-flex items-center text-[11px] font-semibold text-slate-500 mt-1">Próx. 15 dias</span>
+                  </div>
+                  <div class="col-span-2 sm:col-span-1 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Margem Líquida</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-1">26,8%</p>
+                    <span class="inline-flex items-center text-[11px] font-semibold text-emerald-600 mt-1">+3,2% mês</span>
+                  </div>
+                </div>
+
+                <!-- Gráfico de Barras Corporativo em CSS/Tailwind -->
+                <div class="rounded-2xl border border-slate-200/80 p-4 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Desempenho Financeiro Semestral</span>
+                    <span class="text-xs font-semibold text-uplife-600">DRE Automatizado</span>
+                  </div>
+                  <div class="grid grid-cols-6 gap-2.5 items-end h-32 pt-2">
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full bg-uplife-100 rounded-t-lg h-[48%]"></div>
+                      <span class="text-[11px] text-slate-500 font-medium">Jun</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full bg-uplife-200 rounded-t-lg h-[60%]"></div>
+                      <span class="text-[11px] text-slate-500 font-medium">Jul</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full bg-uplife-300 rounded-t-lg h-[68%]"></div>
+                      <span class="text-[11px] text-slate-500 font-medium">Ago</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full bg-uplife-400 rounded-t-lg h-[75%]"></div>
+                      <span class="text-[11px] text-slate-500 font-medium">Set</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full bg-uplife-500 rounded-t-lg h-[86%]"></div>
+                      <span class="text-[11px] text-slate-500 font-medium">Out</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full bg-uplife-600 rounded-t-lg h-full shadow-sm"></div>
+                      <span class="text-[11px] text-uplife-700 font-bold">Nov</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rodapé do Mockup -->
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span>Dados ilustrativos da plataforma UpLife</span>
+                <button type="button" onclick="openSpecialistModal('Demonstração dos Sistemas')" class="font-semibold text-uplife-600 hover:text-uplife-700">
+                  Agendar demo real →
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 3: PÚBLICO-ALVO (PARA QUEM É A UPLIFE)                          -->
+    <!-- ===================================================================== -->
+    <section id="publico" class="py-20 bg-slate-50 border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-uplife-600 text-xs font-bold uppercase tracking-wider">
+            Para quem desenvolvemos
+          </span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Soluções pensadas para o momento atual da sua empresa
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-slate-600">
+            Seja para organizar processos internos, estruturar sua primeira operação online ou integrar sua loja física aos maiores marketplaces do país.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Perfil 1: Pequenas e Médias Empresas -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-uplife-200 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-uplife-50 text-uplife-600 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Pequenas e Médias Empresas</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Substitua planilhas manuais por um sistema de gestão centralizado. Tenha controle real sobre finanças, estoque, notas fiscais e produtividade da equipe.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100">
+              <button type="button" onclick="navigateTo('empresarial')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-uplife-600 hover:text-uplife-700">
+                <span>Ver Gestão Empresarial</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Perfil 2: Aspirantes a Vendedores de Marketplaces -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-uplife-200 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Vendedores de Marketplaces</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Comece do jeito certo no Mercado Livre, Shopee e outros canais. Oferecemos orientação tecnológica e ferramentas simples para anunciar, faturar e expedir sem erros.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100">
+              <button type="button" onclick="navigateTo('ecommerce')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-uplife-600 hover:text-uplife-700">
+                <span>Ver Gestão de E-commerce</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Perfil 3: Lojistas Físicos -->
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-uplife-200 transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900">Lojistas Físicos</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Leve sua loja para a internet sem perder o controle do balcão. Integre seu estoque físico ao seu site próprio e aos marketplaces em uma operação unificada.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-100">
+              <button type="button" onclick="navigateTo('sites')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-uplife-600 hover:text-uplife-700">
+                <span>Expandir para o Digital</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 4: SOLUÇÕES UPLIFE (HUB DE PRODUTOS E SERVIÇOS)                 -->
+    <!-- ===================================================================== -->
+    <section id="solucoes" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div class="max-w-2xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-uplife-50 text-uplife-700 text-xs font-bold uppercase tracking-wider">
+              Nossas Soluções
+            </span>
+            <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Um ecossistema completo para digitalizar, organizar e expandir
+            </h2>
+          </div>
+          <p class="text-slate-600 max-w-md text-sm sm:text-base">
+            Sistemas desenvolvidos internamente pela UpLife com foco em estabilidade, facilidade de uso e resultado comercial.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+          <!-- Card Solução 1: Gestão de E-commerce -->
+          <article class="group rounded-3xl bg-white border border-slate-200 p-8 shadow-card hover:shadow-soft hover:border-uplife-300 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-uplife-600 to-sky-500 text-white flex items-center justify-center shadow-glow">
+                  <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-uplife-50 text-uplife-700 text-xs font-bold">Mais procurado</span>
+              </div>
+
+              <h3 class="text-2xl font-bold text-slate-900">Gestão de E-commerce</h3>
+              <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Centralize anúncios, pedidos, estoque e expedição de múltiplos marketplaces e loja virtual em uma única tela.
+              </p>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Integração com Mercado Livre, Shopee e canais digitais</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Baixa automática de estoque sem risco de venda duplicada</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Emissão de NF-e e impressão de etiquetas em lote</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Cálculo real de taxas, comissões e lucro por pedido</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-100">
+              <button type="button" onclick="navigateTo('ecommerce')" class="w-full py-3.5 px-5 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                <span>Explorar Gestão de E-commerce</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card Solução 2: Gestão Empresarial (ERP) -->
+          <article class="group rounded-3xl bg-white border border-slate-200 p-8 shadow-card hover:shadow-soft hover:border-uplife-300 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md">
+                  <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">Sistema Próprio</span>
+              </div>
+
+              <h3 class="text-2xl font-bold text-slate-900">Gestão Empresarial</h3>
+              <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Nosso ERP sob medida para organizar a rotina administrativa, financeira e comercial da sua empresa com segurança.
+              </p>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Controle financeiro, fluxo de caixa e conciliação bancária</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Gestão de estoque, compras, fornecedores e grade de produtos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Frente de caixa (PDV), orçamentos e emissão fiscal completa</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Relatórios gerenciais e DRE para decisões rápidas</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-100">
+              <button type="button" onclick="navigateTo('empresarial')" class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                <span>Explorar Gestão Empresarial</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card Solução 3: Desenvolvimento de Sites -->
+          <article class="group rounded-3xl bg-white border border-slate-200 p-8 shadow-card hover:shadow-soft hover:border-uplife-300 transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
+                  <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">Sob Medida</span>
+              </div>
+
+              <h3 class="text-2xl font-bold text-slate-900">Desenvolvimento de Sites</h3>
+              <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Presença digital profissional que gera autoridade e converte visitantes em clientes reais em qualquer dispositivo.
+              </p>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Sites institucionais corporativos e landing pages de vendas</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Lojas virtuais próprias integradas ao sistema de gestão</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Design responsivo, carregamento ultrarrápido e SEO técnico</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Integração direta com WhatsApp, formulários e Analytics</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-100">
+              <button type="button" onclick="navigateTo('sites')" class="w-full py-3.5 px-5 rounded-xl bg-white hover:bg-uplife-50 text-uplife-700 border-2 border-uplife-600 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                <span>Explorar Criação de Sites</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Simulador Interativo: Descubra o Pacote Ideal -->
+        <div class="mt-16 rounded-3xl bg-gradient-to-br from-slate-900 via-uplife-900 to-slate-900 text-white p-6 sm:p-10 lg:p-12 shadow-soft">
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-sky-300 text-xs font-bold uppercase tracking-wider">
+                Diagnóstico Rápido
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+                Qual solução acelera mais o seu negócio hoje?
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-base">
+                Selecione o perfil que mais representa sua operação atual e veja nossa recomendação tecnológica personalizada.
+              </p>
+
+              <div class="space-y-2.5 pt-2">
+                <button type="button" onclick="selectDiagnostic('marketplace')" id="diag-btn-marketplace" class="diag-btn w-full text-left px-4 py-3.5 rounded-xl bg-uplife-600 text-white font-semibold text-sm border border-uplife-400 transition-all flex items-center justify-between">
+                  <span>Quero começar ou escalar em Marketplaces</span>
+                  <span>→</span>
+                </button>
+                <button type="button" onclick="selectDiagnostic('loja')" id="diag-btn-loja" class="diag-btn w-full text-left px-4 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-semibold text-sm border border-white/10 transition-all flex items-center justify-between">
+                  <span>Tenho loja física e quero vender na internet</span>
+                  <span>→</span>
+                </button>
+                <button type="button" onclick="selectDiagnostic('pme')" id="diag-btn-pme" class="diag-btn w-full text-left px-4 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-semibold text-sm border border-white/10 transition-all flex items-center justify-between">
+                  <span>Preciso organizar a gestão da minha empresa</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Resultado Dinâmico do Diagnóstico -->
+            <div class="lg:col-span-7">
+              <div id="diagnostic-result" class="rounded-2xl bg-white text-slate-900 p-6 sm:p-8 shadow-xl space-y-5">
+                <!-- Preenchido via JavaScript no carregamento -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 5: DIFERENCIAIS E COMO TRABALHAMOS                              -->
+    <!-- ===================================================================== -->
+    <section class="py-20 bg-slate-50 border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-uplife-600 text-xs font-bold uppercase tracking-wider">
+            Por que a UpLife Sistemas
+          </span>
+          <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            Tecnologia acessível, robusta e feita para o dia a dia real
+          </h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+            <div class="w-11 h-11 rounded-xl bg-uplife-50 text-uplife-600 flex items-center justify-center mb-4 font-extrabold text-lg">01</div>
+            <h3 class="text-lg font-bold text-slate-900">Desenvolvimento Próprio</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Não revendemos sistemas engessados. Desenvolvemos e evoluímos nossa própria tecnologia conforme a demanda do mercado.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+            <div class="w-11 h-11 rounded-xl bg-uplife-50 text-uplife-600 flex items-center justify-center mb-4 font-extrabold text-lg">02</div>
+            <h3 class="text-lg font-bold text-slate-900">Implantação Guiada</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Acompanhamos cada etapa da configuração e treinamos sua equipe para que o uso seja simples desde o primeiro dia.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+            <div class="w-11 h-11 rounded-xl bg-uplife-50 text-uplife-600 flex items-center justify-center mb-4 font-extrabold text-lg">03</div>
+            <h3 class="text-lg font-bold text-slate-900">Suporte Humanizado</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Atendimento próximo com especialistas reais que entendem tanto de software quanto de rotina comercial e e-commerce.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card">
+            <div class="w-11 h-11 rounded-xl bg-uplife-50 text-uplife-600 flex items-center justify-center mb-4 font-extrabold text-lg">04</div>
+            <h3 class="text-lg font-bold text-slate-900">Escala com Segurança</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Infraestrutura em nuvem com backups automáticos, criptografia e alta disponibilidade para crescer sem travamentos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 6: SOBRE A UPLIFE                                               -->
+    <!-- ===================================================================== -->
+    <section id="sobre" class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Coluna Esquerda: História e Propósito -->
+          <div class="lg:col-span-6 space-y-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-uplife-50 text-uplife-700 text-xs font-bold uppercase tracking-wider">
+              Sobre a UpLife Sistemas
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Parceira tecnológica de quem quer crescer com organização e presença digital
+            </h2>
+            <p class="text-base text-slate-600 leading-relaxed">
+              A <strong class="text-slate-900">UpLife Sistemas</strong> nasceu com um propósito claro: descomplicar a tecnologia para empresas e empreendedores brasileiros. Acreditamos que um sistema eficiente não precisa ser complexo — ele precisa gerar tempo, clareza e novas oportunidades de receita.
+            </p>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Unimos engenharia de software moderna com profundo conhecimento do varejo físico e digital. Da estruturação do primeiro anúncio em marketplaces à gestão completa de operações empresariais consolidadas, entregamos soluções que acompanham cada fase do seu crescimento.
+            </p>
+
+            <!-- Pilares Culturais -->
+            <div class="grid sm:grid-cols-3 gap-4 pt-3">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-sm font-bold text-uplife-700">Missão</p>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Simplificar a gestão e impulsionar vendas através de software inteligente.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-sm font-bold text-uplife-700">Visão</p>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Ser referência nacional em ecossistemas digitais para PMEs e varejistas.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <p class="text-sm font-bold text-uplife-700">Valores</p>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Transparência, inovação prática, proximidade e foco no resultado do cliente.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Cartão Visual de Autoridade e Números -->
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 space-y-6">
+              <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-uplife-600 text-white flex items-center justify-center shrink-0 shadow-glow">
+                  <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900">Compromisso com a evolução contínua</h3>
+                  <p class="text-sm text-slate-600">Atualizações constantes em segurança, regras fiscais e integrações.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+                  <p class="text-3xl font-extrabold text-uplife-600">+350</p>
+                  <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Operações e projetos impulsionados</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+                  <p class="text-3xl font-extrabold text-uplife-600">+1,2M</p>
+                  <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Pedidos processados com precisão</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+                  <p class="text-3xl font-extrabold text-slate-900">98%</p>
+                  <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Índice de satisfação no suporte</p>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200/80">
+                  <p class="text-3xl font-extrabold text-slate-900">27</p>
+                  <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Estados atendidos em todo o Brasil</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-uplife-600 text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p class="font-bold text-base">Quer conhecer a UpLife por dentro?</p>
+                  <p class="text-xs sm:text-sm text-uplife-100 mt-0.5">Converse sem compromisso com nosso time consultivo.</p>
+                </div>
+                <button type="button" onclick="openSpecialistModal('Conhecer a UpLife')" class="shrink-0 px-5 py-2.5 rounded-xl bg-white text-uplife-700 font-bold text-sm hover:bg-uplife-50 transition-colors">
+                  Agendar conversa
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 7: PORTFÓLIO E CASES DE SUCESSO                                 -->
+    <!-- ===================================================================== -->
+    <section id="portfolio" class="py-24 bg-slate-50 border-y border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-uplife-600 text-xs font-bold uppercase tracking-wider">
+              Portfólio & Cases
+            </span>
+            <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Projetos reais que transformaram rotinas e resultados
+            </h2>
+          </div>
+
+          <!-- Filtros de Categoria do Portfólio -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar projetos do portfólio">
+            <button type="button" onclick="filterPortfolio('todos')" data-filter="todos" class="portfolio-filter px-4 py-2 rounded-xl text-sm font-semibold bg-uplife-600 text-white transition-all">
+              Todos
+            </button>
+            <button type="button" onclick="filterPortfolio('ecommerce')" data-filter="ecommerce" class="portfolio-filter px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-uplife-300 transition-all">
+              E-commerce
+            </button>
+            <button type="button" onclick="filterPortfolio('erp')" data-filter="erp" class="portfolio-filter px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-uplife-300 transition-all">
+              Gestão ERP
+            </button>
+            <button type="button" onclick="filterPortfolio('sites')" data-filter="sites" class="portfolio-filter px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-uplife-300 transition-all">
+              Sites & Lojas
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid de Projetos (Renderizado dinamicamente via JS) -->
+        <div id="portfolio-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 8: PERGUNTAS FREQUENTES (FAQ)                                   -->
+    <!-- ===================================================================== -->
+    <section class="py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-uplife-50 text-uplife-700 text-xs font-bold uppercase tracking-wider">
+            Dúvidas Frequentes
+          </span>
+          <h2 class="mt-4 text-3xl font-extrabold text-slate-900">Perguntas que costumamos receber</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-container">
+          <!-- Itens do FAQ -->
+          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" onclick="toggleFaq(0)" class="w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-semibold text-slate-900 hover:bg-slate-50 transition-colors">
+              <span>Nunca vendi pela internet. A UpLife ajuda desde o início?</span>
+              <span class="faq-icon text-uplife-600 text-xl font-bold transition-transform">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Sim! Nossa equipe orienta desde a estruturação inicial da operação até a integração com Mercado Livre, Shopee ou criação da sua loja virtual própria, utilizando uma linguagem clara e sem termos técnicos complicados.
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" onclick="toggleFaq(1)" class="w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-semibold text-slate-900 hover:bg-slate-50 transition-colors">
+              <span>Os sistemas da UpLife funcionam em nuvem? Preciso instalar algo?</span>
+              <span class="faq-icon text-uplife-600 text-xl font-bold transition-transform">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Nossas plataformas operam 100% em nuvem com acesso seguro pelo navegador, seja no computador da empresa, notebook ou tablet, sem custos com servidores locais e com backups automáticos diários.
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" onclick="toggleFaq(2)" class="w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-semibold text-slate-900 hover:bg-slate-50 transition-colors">
+              <span>Consigo integrar o estoque da minha loja física com os marketplaces?</span>
+              <span class="faq-icon text-uplife-600 text-xl font-bold transition-transform">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Exatamente! Quando um item é vendido no balcão da loja física ou em qualquer marketplace conectado, o saldo é atualizado automaticamente em todos os canais, eliminando cancelamentos por falta de estoque.
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <button type="button" onclick="toggleFaq(3)" class="w-full text-left px-6 py-5 flex items-center justify-between gap-4 font-semibold text-slate-900 hover:bg-slate-50 transition-colors">
+              <span>Qual o prazo médio para implantação de um sistema ou criação de site?</span>
+              <span class="faq-icon text-uplife-600 text-xl font-bold transition-transform">+</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+              A implantação dos nossos sistemas de gestão e e-commerce leva em média de 3 a 10 dias úteis, incluindo configuração e treinamento. Já sites institucionais e lojas virtuais sob medida são entregues entre 15 e 30 dias úteis, conforme o escopo.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SEÇÃO 9: CONTATO E SOLICITAÇÃO DE ORÇAMENTO                           -->
+    <!-- ===================================================================== -->
+    <section id="contato" class="py-24 bg-gradient-to-b from-slate-50 to-white border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Coluna Esquerda: Informações Comerciais -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-uplife-50 text-uplife-700 text-xs font-bold uppercase tracking-wider">
+              Contato Comercial
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              Pronto para dar o próximo passo com a UpLife?
+            </h2>
+            <p class="text-slate-600 text-base leading-relaxed">
+              Preencha o formulário ao lado para solicitar uma demonstração gratuita, tirar dúvidas ou receber um orçamento sob medida para sua empresa.
+            </p>
+
+            <!-- Canais Diretos -->
+            <div class="space-y-4 pt-2">
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+                <div class="w-11 h-11 rounded-xl bg-uplife-50 text-uplife-600 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-400">E-mail Comercial</p>
+                  <p class="text-sm sm:text-base font-semibold text-slate-900 truncate">contato@uplifesistemas.com.br</p>
+                  <button type="button" onclick="copyText('contato@uplifesistemas.com.br', 'E-mail copiado para a área de transferência!')" class="text-xs font-semibold text-uplife-600 hover:underline mt-0.5">
+                    Copiar e-mail
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-400">WhatsApp & Telefone</p>
+                  <p class="text-sm sm:text-base font-semibold text-slate-900">(16) 99999-0000</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Seg a Sex, das 08h às 18h • Atendimento nacional</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Formulário Completo -->
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-soft p-6 sm:p-9">
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5" novalidate>
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="contact-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nome completo *</label>
+                    <input type="text" id="contact-name" required placeholder="Seu nome" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-uplife-500 focus:ring-2 focus:ring-uplife-200 outline-none text-sm transition-all" />
+                  </div>
+                  <div>
+                    <label for="contact-company" class="block text-sm font-semibold text-slate-700 mb-1.5">Empresa / Projeto</label>
+                    <input type="text" id="contact-company" placeholder="Nome da empresa (ou Novo Negócio)" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-uplife-500 focus:ring-2 focus:ring-uplife-200 outline-none text-sm transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="contact-email" class="block text-sm font-semibold text-slate-700 mb-1.5">E-mail *</label>
+                    <input type="email" id="contact-email" required placeholder="voce@empresa.com.br" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-uplife-500 focus:ring-2 focus:ring-uplife-200 outline-none text-sm transition-all" />
+                  </div>
+                  <div>
+                    <label for="contact-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">WhatsApp / Telefone *</label>
+                    <input type="tel" id="contact-phone" required oninput="maskPhone(this)" placeholder="(00) 00000-0000" maxlength="15" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-uplife-500 focus:ring-2 focus:ring-uplife-200 outline-none text-sm transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="contact-profile" class="block text-sm font-semibold text-slate-700 mb-1.5">Seu perfil atual</label>
+                    <select id="contact-profile" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-uplife-500 focus:ring-2 focus:ring-uplife-200 outline-none text-sm transition-all">
+                      <option value="Pequena ou Média Empresa">Pequena ou Média Empresa</option>
+                      <option value="Lojista Físico expandindo para o digital">Lojista Físico indo para o digital</option>
+                      <option value="Iniciando em Marketplaces">Iniciando em Marketplaces (ML / Shopee)</option>
+                      <option value="Operação E-commerce consolidada">E-commerce já em operação</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="contact-solution" class="block text-sm font-semibold text-slate-700 mb-1.5">Solução de interesse *</label>
+                    <select id="contact-solution" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-uplife-500 focus:ring-2 focus:ring-uplife-200 outline-none text-sm transition-all">
+                      <option value="Gestão de E-commerce">Gestão de E-commerce & Marketplaces</option>
+                      <option value="Gestão Empresarial (ERP)">Gestão Empresarial (ERP Próprio)</option>
+                      <option value="Desenvolvimento de Sites">Desenvolvimento de Site / Loja Virtual</option>
+                      <option value="Ecossistema Completo">Ecossistema Completo (ERP + E-commerce + Site)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="contact-message" class="block text-sm font-semibold text-slate-700 mb-1.5">Conte um pouco sobre sua necessidade</label>
+                  <textarea id="contact-message" rows="4" placeholder="Ex: Tenho uma loja física e quero começar a vender no Mercado Livre e ter meu próprio site..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-uplife-500 focus:ring-2 focus:ring-uplife-200 outline-none text-sm transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Mensagem de erro inline -->
+                <div id="contact-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium"></div>
+
+                <button type="submit" id="contact-submit-btn" class="w-full py-4 px-6 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white font-bold text-base shadow-glow transition-all flex items-center justify-center gap-2">
+                  <span>Solicitar atendimento gratuito</span>
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+                <p class="text-xs text-center text-slate-500">Seus dados estão protegidos e serão usados apenas para nosso retorno comercial.</p>
+              </form>
+
+              <!-- Feedback de Sucesso do Formulário -->
+              <div id="contact-success" class="hidden text-center py-8 space-y-4 animate-fade-up">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+                  <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 class="text-2xl font-extrabold text-slate-900">Solicitação recebida com sucesso!</h3>
+                <p id="contact-success-text" class="text-slate-600 max-w-md mx-auto text-sm sm:text-base"></p>
+                <button type="button" onclick="resetContactForm()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm transition-colors">
+                  Enviar outra mensagem
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW DEDICADA 2: GESTÃO DE E-COMMERCE                                 -->
+  <!-- ===================================================================== -->
+  <section id="view-ecommerce" class="page-view hidden animate-fade-up">
+    <!-- Barra de Navegação Contextual das Soluções -->
+    <div class="bg-slate-50 border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+          <button type="button" onclick="navigateTo('home', 'top')" class="hover:text-uplife-600 font-medium">Início</button>
+          <span>/</span>
+          <button type="button" onclick="navigateTo('home', 'solucoes')" class="hover:text-uplife-600 font-medium">Soluções</button>
+          <span>/</span>
+          <span class="font-semibold text-slate-900">Gestão de E-commerce</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="navigateTo('ecommerce')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-uplife-600 text-white">E-commerce</button>
+          <button type="button" onclick="navigateTo('empresarial')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-uplife-300">Gestão ERP</button>
+          <button type="button" onclick="navigateTo('sites')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-uplife-300">Sites</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero da Página de E-commerce -->
+    <div class="py-16 lg:py-24 bg-gradient-to-b from-white to-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-uplife-50 text-uplife-700 text-xs font-bold uppercase tracking-wider">
+              UpLife E-commerce Hub
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Venda em múltiplos marketplaces com controle absoluto do estoque à entrega.
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+              Ideal tanto para quem está iniciando no Mercado Livre e na Shopee quanto para operações que expedem centenas de pedidos por dia. Automatize tarefas repetitivas e foque no que importa: vender mais com margem saudável.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="openSpecialistModal('Gestão de E-commerce')" class="px-7 py-4 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white font-semibold shadow-glow transition-all">
+                Solicitar demonstração do E-commerce
+              </button>
+              <button type="button" onclick="navigateTo('home', 'contato')" class="px-7 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold transition-all">
+                Tirar dúvidas técnicas
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-white border border-slate-200 shadow-soft p-6 space-y-4">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-slate-500">Fluxo Automatizado de Pedidos</h3>
+              <div class="space-y-3">
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-uplife-50/70 border border-uplife-100">
+                  <span class="w-9 h-9 rounded-xl bg-uplife-600 text-white font-bold flex items-center justify-center shrink-0">1</span>
+                  <div>
+                    <p class="font-bold text-slate-900 text-sm">Pedido aprovado no Marketplace</p>
+                    <p class="text-xs text-slate-600">Importação automática em segundos (ML, Shopee, Site).</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                  <span class="w-9 h-9 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center shrink-0">2</span>
+                  <div>
+                    <p class="font-bold text-slate-900 text-sm">Baixa instantânea de estoque</p>
+                    <p class="text-xs text-slate-600">Saldo replicado em todos os anúncios e na loja física.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+                  <span class="w-9 h-9 rounded-xl bg-slate-900 text-white font-bold flex items-center justify-center shrink-0">3</span>
+                  <div>
+                    <p class="font-bold text-slate-900 text-sm">NF-e + Etiqueta em 1 clique</p>
+                    <p class="text-xs text-slate-600">Emissão em lote e envio automático do XML ao canal.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                  <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center shrink-0">4</span>
+                  <div>
+                    <p class="font-bold text-slate-900 text-sm">Expedição conferida & Lucro real</p>
+                    <p class="text-xs text-slate-600">Código de rastreio atualizado e repasse financeiro conciliado.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Módulos Principais -->
+        <div class="mt-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
+            <h3 class="text-lg font-bold text-slate-900">Gestão Centralizada de Anúncios</h3>
+            <p class="mt-2 text-sm text-slate-600">Cadastre o produto uma única vez com fotos, variações (cor/tamanho) e publique em diversos canais com rapidez.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
+            <h3 class="text-lg font-bold text-slate-900">Precificação Inteligente</h3>
+            <p class="mt-2 text-sm text-slate-600">Calcule automaticamente comissões, frete, impostos e custo do produto para nunca vender no prejuízo.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
+            <h3 class="text-lg font-bold text-slate-900">Separação com Código de Barras</h3>
+            <p class="mt-2 text-sm text-slate-600">Reduza devoluções e erros de envio conferindo cada item bipado antes de fechar a caixa.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
+            <h3 class="text-lg font-bold text-slate-900">Kits e Combos Dinâmicos</h3>
+            <p class="mt-2 text-sm text-slate-600">Crie kits promocionais com baixa automática nos produtos individuais que compõem o conjunto.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
+            <h3 class="text-lg font-bold text-slate-900">Conciliação de Repasses</h3>
+            <p class="mt-2 text-sm text-slate-600">Saiba exatamente quanto cada marketplace tem a repassar e identifique divergências de taxas facilmente.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
+            <h3 class="text-lg font-bold text-slate-900">Apoio para Novos Sellers</h3>
+            <p class="mt-2 text-sm text-slate-600">Implantação assistida pensada para quem está estruturando sua primeira operação digital do zero.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW DEDICADA 3: GESTÃO EMPRESARIAL (ERP)                             -->
+  <!-- ===================================================================== -->
+  <section id="view-empresarial" class="page-view hidden animate-fade-up">
+    <div class="bg-slate-50 border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+          <button type="button" onclick="navigateTo('home', 'top')" class="hover:text-uplife-600 font-medium">Início</button>
+          <span>/</span>
+          <button type="button" onclick="navigateTo('home', 'solucoes')" class="hover:text-uplife-600 font-medium">Soluções</button>
+          <span>/</span>
+          <span class="font-semibold text-slate-900">Gestão Empresarial (ERP)</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="navigateTo('ecommerce')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-uplife-300">E-commerce</button>
+          <button type="button" onclick="navigateTo('empresarial')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-uplife-600 text-white">Gestão ERP</button>
+          <button type="button" onclick="navigateTo('sites')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-uplife-300">Sites</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 lg:py-24 bg-gradient-to-b from-white to-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
+            UpLife ERP • Sistema Próprio
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            Organize toda a sua empresa em um sistema claro, ágil e confiável.
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Chega de informações espalhadas em planilhas e retrabalho diário. O ERP da UpLife conecta financeiro, estoque, compras, vendas e emissão fiscal para que você tenha visão estratégica do seu negócio em tempo real.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="openSpecialistModal('Gestão Empresarial (ERP)')" class="px-7 py-4 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white font-semibold shadow-glow transition-all">
+              Agendar demonstração do ERP
+            </button>
+            <button type="button" onclick="navigateTo('home', 'contato')" class="px-7 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold transition-all">
+              Solicitar proposta
+            </button>
+          </div>
+        </div>
+
+        <!-- Grade de Recursos do ERP -->
+        <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-uplife-600 mb-2">Financeiro Completo</p>
+            <h3 class="text-xl font-bold text-slate-900">Fluxo de Caixa & Boletos</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Contas a pagar e receber, emissão de boletos registrados, conciliação OFX, controle de centros de custo e DRE gerencial.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-uplife-600 mb-2">Estoque & Compras</p>
+            <h3 class="text-xl font-bold text-slate-900">Entrada por XML & Estoque Mínimo</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Importe notas fiscais de fornecedores automaticamente, controle grade de variações, inventário e alertas de reposição.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-uplife-600 mb-2">Comercial & Balcão</p>
+            <h3 class="text-xl font-bold text-slate-900">PDV Ágil & Pedidos</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Frente de caixa rápido para lojas físicas, geração de orçamentos em PDF, controle de comissões e histórico de clientes.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-uplife-600 mb-2">Obrigações Fiscais</p>
+            <h3 class="text-xl font-bold text-slate-900">NF-e, NFC-e e NFS-e</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Emissão simplificada com cálculo automatizado de tributos e envio mensal organizado dos arquivos XML para sua contabilidade.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-uplife-600 mb-2">Gestão de Equipe</p>
+            <h3 class="text-xl font-bold text-slate-900">Perfis e Permissões</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Defina exatamente o que cada colaborador pode visualizar ou editar, com registro de auditoria das operações.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-slate-200 shadow-card">
+            <p class="text-xs font-bold uppercase tracking-wider text-uplife-600 mb-2">Inteligência</p>
+            <h3 class="text-xl font-bold text-slate-900">Indicadores em Tempo Real</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">Curva ABC de produtos, lucratividade por canal, ticket médio e metas comerciais acessíveis de qualquer lugar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW DEDICADA 4: DESENVOLVIMENTO DE SITES                             -->
+  <!-- ===================================================================== -->
+  <section id="view-sites" class="page-view hidden animate-fade-up">
+    <div class="bg-slate-50 border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+          <button type="button" onclick="navigateTo('home', 'top')" class="hover:text-uplife-600 font-medium">Início</button>
+          <span>/</span>
+          <button type="button" onclick="navigateTo('home', 'solucoes')" class="hover:text-uplife-600 font-medium">Soluções</button>
+          <span>/</span>
+          <span class="font-semibold text-slate-900">Desenvolvimento de Sites</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="navigateTo('ecommerce')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-uplife-300">E-commerce</button>
+          <button type="button" onclick="navigateTo('empresarial')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-uplife-300">Gestão ERP</button>
+          <button type="button" onclick="navigateTo('sites')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-uplife-600 text-white">Sites</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="py-16 lg:py-24 bg-gradient-to-b from-white to-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider">
+            UpLife Web Studio
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            Sites profissionais projetados para transmitir credibilidade e gerar contatos.
+          </h1>
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+            Seu site é o principal ponto de confiança da sua marca na internet. Criamos sites institucionais, landing pages de alta conversão e lojas virtuais próprias com design moderno, velocidade exemplar e otimização para o Google.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="openSpecialistModal('Desenvolvimento de Sites')" class="px-7 py-4 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white font-semibold shadow-glow transition-all">
+              Solicitar orçamento para meu site
+            </button>
+            <button type="button" onclick="navigateTo('home', 'portfolio')" class="px-7 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold transition-all">
+              Ver projetos entregues
+            </button>
+          </div>
+        </div>
+
+        <!-- Tipos de Projetos Web -->
+        <div class="mt-16 grid md:grid-cols-3 gap-7">
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card">
+            <h3 class="text-xl font-bold text-slate-900">Sites Institucionais</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Apresente sua empresa, serviços e diferenciais com arquitetura pensada para posicionar sua marca no topo do segmento.</p>
+            <ul class="mt-5 space-y-2 text-sm text-slate-700">
+              <li>• Design exclusivo alinhado à sua marca</li>
+              <li>• 100% responsivo (celular, tablet e desktop)</li>
+              <li>• SEO estruturado para buscas no Google</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card">
+            <h3 class="text-xl font-bold text-slate-900">Lojas Virtuais Próprias</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Construa seu canal direto de vendas sem depender exclusivamente de marketplaces, com checkout seguro e cálculo de frete.</p>
+            <ul class="mt-5 space-y-2 text-sm text-slate-700">
+              <li>• Integração nativa com Pix, cartão e Correios</li>
+              <li>• Estoque sincronizado com o sistema UpLife</li>
+              <li>• Experiência de compra fluida no mobile</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card">
+            <h3 class="text-xl font-bold text-slate-900">Landing Pages Comerciais</h3>
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">Páginas focadas em campanhas de tráfego pago (Google Ads e Meta Ads) para multiplicar a captação de leads qualificados.</p>
+            <ul class="mt-5 space-y-2 text-sm text-slate-700">
+              <li>• Copywriting orientado à conversão</li>
+              <li>• Carregamento ultrarrápido</li>
+              <li>• Botões diretos para WhatsApp e CRM</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Processo de Criação -->
+        <div class="mt-16 rounded-3xl bg-white border border-slate-200 p-8 sm:p-10">
+          <h3 class="text-2xl font-extrabold text-slate-900 mb-8">Como desenvolvemos o seu projeto</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div>
+              <span class="text-xs font-bold text-uplife-600 uppercase">Etapa 01</span>
+              <h4 class="text-base font-bold text-slate-900 mt-1">Briefing & Estratégia</h4>
+              <p class="text-sm text-slate-600 mt-1.5">Entendemos seu público, objetivos comerciais e referências de mercado.</p>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-uplife-600 uppercase">Etapa 02</span>
+              <h4 class="text-base font-bold text-slate-900 mt-1">Layout & Experiência</h4>
+              <p class="text-sm text-slate-600 mt-1.5">Desenhamos interfaces limpas, modernas e fáceis de navegar.</p>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-uplife-600 uppercase">Etapa 03</span>
+              <h4 class="text-base font-bold text-slate-900 mt-1">Código & Performance</h4>
+              <p class="text-sm text-slate-600 mt-1.5">Implementação otimizada com SSL, responsividade e integrações.</p>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-uplife-600 uppercase">Etapa 04</span>
+              <h4 class="text-base font-bold text-slate-900 mt-1">Publicação & Suporte</h4>
+              <p class="text-sm text-slate-600 mt-1.5">Colocamos no ar com acompanhamento próximo e suporte contínuo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ CORPORATIVO (FOOTER)                                           -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-900 text-slate-300 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
+        <!-- Marca -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-uplife-500 to-sky-400 flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 14L12 10L16 14" />
+                <path d="M12 10V17" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-lg font-extrabold text-white leading-none">Up<span class="text-sky-400">Life</span></span>
+              <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400 mt-0.5">Sistemas</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Desenvolvimento de sistemas próprios de gestão empresarial, soluções para e-commerce e sites corporativos de alta performance.
+          </p>
+        </div>
+
+        <!-- Soluções -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Soluções</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button type="button" onclick="navigateTo('ecommerce')" class="hover:text-white transition-colors">Gestão de E-commerce</button></li>
+            <li><button type="button" onclick="navigateTo('empresarial')" class="hover:text-white transition-colors">Gestão Empresarial (ERP)</button></li>
+            <li><button type="button" onclick="navigateTo('sites')" class="hover:text-white transition-colors">Desenvolvimento de Sites</button></li>
+            <li><button type="button" onclick="navigateTo('home', 'solucoes')" class="hover:text-white transition-colors">Diagnóstico de Solução</button></li>
+          </ul>
+        </div>
+
+        <!-- Institucional -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Empresa</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button type="button" onclick="navigateTo('home', 'top')" class="hover:text-white transition-colors">Página Inicial</button></li>
+            <li><button type="button" onclick="navigateTo('home', 'sobre')" class="hover:text-white transition-colors">Sobre a UpLife</button></li>
+            <li><button type="button" onclick="navigateTo('home', 'portfolio')" class="hover:text-white transition-colors">Portfólio & Cases</button></li>
+            <li><button type="button" onclick="navigateTo('home', 'contato')" class="hover:text-white transition-colors">Contato</button></li>
+          </ul>
+        </div>
+
+        <!-- Atendimento -->
+        <div>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Atendimento</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li>contato@uplifesistemas.com.br</li>
+            <li>(16) 99999-0000</li>
+            <li>Atendimento em todo o Brasil</li>
+            <li class="pt-2">
+              <button type="button" onclick="openSpecialistModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-uplife-600 hover:bg-uplife-500 text-white font-semibold text-xs transition-colors">
+                Fale com um especialista →
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 UpLife Sistemas. Todos os direitos reservados.</p>
+        <p>Tecnologia que transforma negócios em oportunidades.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: FALE COM UM ESPECIALISTA (CAPTAÇÃO RÁPIDA DE LEADS)          -->
+  <!-- ===================================================================== -->
+  <div id="specialist-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="specialist-modal-title">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-fade-up max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="closeSpecialistModal()" aria-label="Fechar janela" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modal-form-container">
+        <span class="inline-block px-3 py-1 rounded-full bg-uplife-50 text-uplife-700 text-xs font-bold uppercase tracking-wider">
+          Atendimento Consultivo
+        </span>
+        <h3 id="specialist-modal-title" class="text-2xl font-extrabold text-slate-900 mt-3">Fale com um especialista</h3>
+        <p class="text-sm text-slate-600 mt-1.5">Deixe seus dados e nossa equipe entrará em contato rapidamente pelo WhatsApp ou e-mail.</p>
+
+        <form id="modal-lead-form" onsubmit="handleModalSubmit(event)" class="mt-6 space-y-4" novalidate>
+          <div>
+            <label for="modal-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Seu nome *</label>
+            <input type="text" id="modal-name" required placeholder="Nome completo" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-uplife-500 focus:ring-2 focus:ring-uplife-200 outline-none text-sm" />
+          </div>
+          <div>
+            <label for="modal-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">WhatsApp *</label>
+            <input type="tel" id="modal-phone" required oninput="maskPhone(this)" maxlength="15" placeholder="(00) 00000-0000" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-uplife-500 focus:ring-2 focus:ring-uplife-200 outline-none text-sm" />
+          </div>
+          <div>
+            <label for="modal-interest" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Como podemos ajudar?</label>
+            <select id="modal-interest" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:border-uplife-500 focus:ring-2 focus:ring-uplife-200 outline-none text-sm">
+              <option value="Gestão de E-commerce">Gestão de E-commerce & Marketplaces</option>
+              <option value="Gestão Empresarial (ERP)">Gestão Empresarial (ERP)</option>
+              <option value="Desenvolvimento de Sites">Desenvolvimento de Sites</option>
+              <option value="Demonstração dos Sistemas">Quero uma demonstração completa</option>
+              <option value="Conhecer a UpLife">Conversar sobre meu projeto</option>
+            </select>
+          </div>
+          <div id="modal-error" class="hidden p-3 rounded-xl bg-red-50 text-red-700 text-xs font-semibold"></div>
+          <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white font-bold text-sm shadow-glow transition-all">
+            Solicitar contato agora
+          </button>
+        </form>
+      </div>
+
+      <div id="modal-success-container" class="hidden text-center py-6 space-y-4">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-900">Contato agendado!</h3>
+        <p id="modal-success-msg" class="text-sm text-slate-600"></p>
+        <button type="button" onclick="closeSpecialistModal()" class="px-6 py-2.5 rounded-xl bg-uplife-600 text-white font-semibold text-sm hover:bg-uplife-700 transition-colors">
+          Voltar ao site
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: DETALHES DO CASE DO PORTFÓLIO                                -->
+  <!-- ===================================================================== -->
+  <div id="case-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative animate-fade-up max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeCaseModal()" aria-label="Fechar detalhes do projeto" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="case-modal-body" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTAINER DE NOTIFICAÇÕES TOAST (SUBSTITUI ALERT)                     -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT DA APLICAÇÃO                                        -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Dados estruturados para o Diagnóstico Interativo (Home)
+     * Permite que cada perfil de público-alvo do PRD receba uma recomendação clara.
+     */
+    const DIAGNOSTIC_DATA = {
+      marketplace: {
+        badge: 'Recomendado para Novos & Atuais Sellers',
+        title: 'Estruturação e Escala em Marketplaces',
+        description: 'Conecte sua operação ao Mercado Livre e à Shopee com processo padronizado desde o primeiro pedido, evitando erros de estoque e atrasos na expedição.',
+        bullets: [
+          'Hub UpLife E-commerce com sincronização em tempo real',
+          'Precificação automatizada considerando taxas e fretes',
+          'Emissão rápida de NF-e e etiquetas de envio em lote',
+          'Acompanhamento consultivo na implantação inicial',
+        ],
+        ctaLabel: 'Quero estruturar meus marketplaces',
+        interest: 'Gestão de E-commerce',
+      },
+      loja: {
+        badge: 'Recomendado para Lojistas Físicos',
+        title: 'Expansão Omnichannel (Loja Física + Digital)',
+        description: 'Transforme o estoque que você já tem no balcão em vendas 24 horas por dia, integrando loja virtual própria e marketplaces sem duplicar o trabalho.',
+        bullets: [
+          'PDV + Estoque unificado entre loja física e vendas online',
+          'Criação de loja virtual própria profissional com sua marca',
+          'Publicação ágil dos seus produtos nos maiores marketplaces',
+          'Relatório único de faturamento e rentabilidade por canal',
+        ],
+        ctaLabel: 'Quero levar minha loja para o digital',
+        interest: 'Ecossistema Completo',
+      },
+      pme: {
+        badge: 'Recomendado para Pequenas e Médias Empresas',
+        title: 'Gestão Empresarial Organizada (UpLife ERP)',
+        description: 'Elimine planilhas descentralizadas e ganhe previsibilidade financeira, controle rigoroso de estoque e processos comerciais padronizados.',
+        bullets: [
+          'Financeiro completo com fluxo de caixa, boletos e DRE',
+          'Controle de compras, estoque mínimo e entrada de XML',
+          'Emissão fiscal descomplicada (NF-e, NFC-e e NFS-e)',
+          'Site institucional moderno para fortalecer sua autoridade',
+        ],
+        ctaLabel: 'Quero organizar a gestão da empresa',
+        interest: 'Gestão Empresarial (ERP)',
+      },
+    };
+
+    /**
+     * Portfólio de Cases Reais/Ilustrativos da UpLife Sistemas
+     */
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 'calcados-prime',
+        category: 'ecommerce',
+        categoryLabel: 'Gestão E-commerce',
+        accent: 'from-uplife-600 to-sky-500',
+        title: 'Calçados Prime Brasil',
+        segment: 'Indústria e Varejo Calçadista',
+        summary: 'Integração completa da grade de numerações com Mercado Livre Full, Shopee e estoque de fábrica.',
+        metric: '+210% em pedidos/mês',
+        challenge: 'A empresa perdia vendas e sofria cancelamentos por vender grades já esgotadas entre a loja física e os marketplaces.',
+        solution: 'Implantação do UpLife E-commerce com controle de grade (cor/tamanho), expedição por código de barras e emissão em lote.',
+        results: ['Zero furos de estoque após 30 dias', 'Tempo de expedição reduzido em 62%', 'Crescimento de 210% no volume mensal de pedidos'],
+      },
+      {
+        id: 'nova-era-dist',
+        category: 'erp',
+        categoryLabel: 'Gestão ERP',
+        accent: 'from-slate-800 to-uplife-800',
+        title: 'Distribuidora Nova Era',
+        segment: 'Atacado e Distribuição',
+        summary: 'Substituição de controles manuais pelo ERP UpLife com automação de compras, financeiro e NF-e.',
+        metric: '18h/sem economizadas',
+        challenge: 'Processos fragmentados em diversas planilhas dificultavam o fechamento financeiro e o controle de inadimplência.',
+        solution: 'Implantação do UpLife ERP completo com conciliação bancária, entrada automática via XML e painel DRE em tempo real.',
+        results: ['Fechamento financeiro em 1 dia', 'Redução de 40% em erros de faturamento', 'Visão clara de margem por representante'],
+      },
+      {
+        id: 'vitta-clinica',
+        category: 'sites',
+        categoryLabel: 'Sites & Lojas',
+        accent: 'from-indigo-600 to-uplife-500',
+        title: 'Instituto Vitta Saúde',
+        segment: 'Clínica Multidisciplinar',
+        summary: 'Site institucional moderno, responsivo e otimizado para buscas locais com agendamento direto.',
+        metric: '3,4x mais contatos',
+        challenge: 'O site antigo não abria bem em celulares e não transmitia o padrão de qualidade dos atendimentos presenciais.',
+        solution: 'Desenvolvimento sob medida focado em UX mobile, SEO técnico regional e integração direta com o WhatsApp da recepção.',
+        results: ['Aumento de 240% nos pedidos de agendamento', 'Nota 98 de performance mobile', 'Posicionamento na 1ª página do Google local'],
+      },
+      {
+        id: 'casa-conforto',
+        category: 'sites',
+        categoryLabel: 'Sites & Lojas',
+        accent: 'from-sky-600 to-cyan-500',
+        title: 'Casa & Conforto Decor',
+        segment: 'Loja Física + E-commerce',
+        summary: 'Lançamento da loja virtual própria integrada ao estoque físico e campanhas de tráfego pago.',
+        metric: 'R$ 120k nos 1ºs 90 dias',
+        challenge: 'Lojista física consolidada na cidade que desejava vender para todo o estado sem depender apenas de redes sociais.',
+        solution: 'Criação da loja virtual própria integrada ao UpLife para gestão de frete, estoque unificado e faturamento automático.',
+        results: ['Vendas registradas em 14 estados no primeiro trimestre', 'Recompra facilitada com checkout transparente', 'Operação gerida por apenas 1 pessoa'],
+      },
+      {
+        id: 'autopecas-express',
+        category: 'ecommerce',
+        categoryLabel: 'Gestão E-commerce',
+        accent: 'from-blue-700 to-indigo-600',
+        title: 'AutoPeças Express',
+        segment: 'Autopeças e Acessórios',
+        summary: 'Estruturação de mais de 4.500 SKUs em marketplaces com kits promocionais e precificação inteligente.',
+        metric: '-78% em atrasos',
+        challenge: 'Catálogo extenso com difícil atualização de preços e margem comprometida por taxas mal calculadas.',
+        solution: 'Centralização do catálogo no UpLife E-commerce com regras dinâmicas de margem e conferência na expedição.',
+        results: ['Reputação Verde Máxima mantida no Mercado Livre', 'Aumento de 14% na margem líquida média', 'Cadastro de novos produtos 4x mais rápido'],
+      },
+      {
+        id: 'metalurgica-sul',
+        category: 'erp',
+        categoryLabel: 'Gestão ERP',
+        accent: 'from-slate-900 to-slate-700',
+        title: 'TechMetal Soluções',
+        segment: 'Pequena Indústria',
+        summary: 'Controle de orçamentos, pedidos sob encomenda, estoque de insumos e contas a pagar/receber.',
+        metric: '100% de rastreabilidade',
+        challenge: 'Falta de visibilidade sobre o custo real de cada projeto e atrasos na emissão de boletos e notas.',
+        solution: 'ERP UpLife configurado por centros de custo, orçamentos profissionais em PDF e automação de cobrança.',
+        results: ['Redução de 32% na inadimplência', 'Orçamentos aprovados 2x mais rápido', 'Histórico completo por cliente'],
+      },
+    ];
+
+    /**
+     * Navegação SPA entre a Home e as páginas dedicadas de cada Solução
+     * @param {string} viewName - 'home' | 'ecommerce' | 'empresarial' | 'sites'
+     * @param {string|null} sectionId - ID da seção na Home ou 'top'
+     */
+    function navigateTo(viewName, sectionId = null) {
+      try {
+        const views = document.querySelectorAll('.page-view');
+        views.forEach((v) => v.classList.add('hidden'));
+
+        const targetView = document.getElementById(`view-${viewName}`);
+        if (targetView) {
+          targetView.classList.remove('hidden');
+        }
+
+        // Atualiza destaque no menu principal
+        updateActiveNav(viewName, sectionId);
+
+        // Fecha dropdown desktop caso esteja aberto por clique
+        const dropdown = document.getElementById('solutions-dropdown-menu');
+        if (dropdown) dropdown.classList.add('hidden');
+
+        // Gerencia rolagem suave
+        if (viewName === 'home' && sectionId && sectionId !== 'top') {
+          setTimeout(() => scrollToSection(sectionId), 60);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } catch (err) {
+        console.error('Erro na navegação:', err);
+      }
+    }
+
+    /**
+     * Rola suavemente até uma seção específica descontando a altura do header fixo
+     */
+    function scrollToSection(sectionId) {
+      try {
+        const el = document.getElementById(sectionId);
+        if (!el) return;
+        const headerOffset = 84;
+        const elementPosition = el.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({
+          top: elementPosition - headerOffset,
+          behavior: 'smooth',
+        });
+      } catch (err) {
+        console.error('Erro ao rolar para seção:', err);
+      }
+    }
+
+    /**
+     * Atualiza estado visual ativo dos botões do Header
+     */
+    function updateActiveNav(viewName, sectionId) {
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach((btn) => {
+        btn.classList.remove('text-uplife-600', 'bg-uplife-50');
+        btn.classList.add('text-slate-700');
+      });
+
+      let key = viewName;
+      if (['ecommerce', 'empresarial', 'sites'].includes(viewName)) {
+        key = 'solutions';
+      } else if (viewName === 'home' && sectionId && sectionId !== 'top') {
+        key = sectionId === 'solucoes' ? 'solutions' : sectionId;
+      }
+
+      const activeBtn = document.querySelector(`[data-nav="${key}"]`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-700');
+        activeBtn.classList.add('text-uplife-600', 'bg-uplife-50');
+      }
+    }
+
+    /**
+     * Alterna menu dropdown desktop por clique (para acessibilidade e tablets)
+     */
+    function toggleDesktopDropdown() {
+      const menu = document.getElementById('solutions-dropdown-menu');
+      const btn = document.getElementById('solutions-dropdown-btn');
+      if (!menu || !btn) return;
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    /**
+     * Menu Mobile: Abrir / Fechar
+     */
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('icon-menu-open');
+      const closeIcon = document.getElementById('icon-menu-close');
+      const btn = document.getElementById('mobile-menu-btn');
+
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(isHidden));
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('icon-menu-open');
+      const closeIcon = document.getElementById('icon-menu-close');
+      const btn = document.getElementById('mobile-menu-btn');
+      if (!menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    /**
+     * Alterna visualização do Painel Demonstrativo na seção Hero
+     */
+    function switchHeroDemo(tab) {
+      const ecomPanel = document.getElementById('hero-demo-ecom');
+      const erpPanel = document.getElementById('hero-demo-erp');
+      const ecomBtn = document.getElementById('hero-tab-ecom');
+      const erpBtn = document.getElementById('hero-tab-erp');
+
+      if (tab === 'ecom') {
+        ecomPanel.classList.remove('hidden');
+        erpPanel.classList.add('hidden');
+        ecomBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-uplife-600 shadow-sm transition-all';
+        erpBtn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+      } else {
+        ecomPanel.classList.add('hidden');
+        erpPanel.classList.remove('hidden');
+        erpBtn.className = 'px-3 py-1.5 rounded-lg bg-white text-uplife-600 shadow-sm transition-all';
+        ecomBtn.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+      }
+    }
+
+    /**
+     * Atualiza o card de Diagnóstico Interativo conforme perfil selecionado
+     */
+    function selectDiagnostic(key) {
+      try {
+        const data = DIAGNOSTIC_DATA[key];
+        if (!data) return;
+
+        // Atualiza estilos dos botões
+        document.querySelectorAll('.diag-btn').forEach((btn) => {
+          btn.className = 'diag-btn w-full text-left px-4 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-200 font-semibold text-sm border border-white/10 transition-all flex items-center justify-between';
+        });
+
+        const activeBtn = document.getElementById(`diag-btn-${key}`);
+        if (activeBtn) {
+          activeBtn.className = 'diag-btn w-full text-left px-4 py-3.5 rounded-xl bg-uplife-600 text-white font-semibold text-sm border border-uplife-400 shadow-glow transition-all flex items-center justify-between';
+        }
+
+        // Renderiza conteúdo recomendado
+        const container = document.getElementById('diagnostic-result');
+        container.innerHTML = `
+          <div class="animate-fade-up space-y-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-uplife-50 text-uplife-700 text-xs font-bold">${data.badge}</span>
+              <h4 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-3">${data.title}</h4>
+              <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">${data.description}</p>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              ${data.bullets.map((item) => `
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-uplife-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="openSpecialistModal('${data.interest}')" class="px-6 py-3.5 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white font-bold text-sm shadow-glow transition-all">
+                ${data.ctaLabel} →
+              </button>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        console.error('Erro ao atualizar diagnóstico:', err);
+      }
+    }
+
+    /**
+     * Renderiza e filtra os cards do Portfólio
+     */
+    function filterPortfolio(category) {
+      try {
+        // Atualiza botões de filtro
+        document.querySelectorAll('.portfolio-filter').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-filter') === category;
+          btn.className = isMatch
+            ? 'portfolio-filter px-4 py-2 rounded-xl text-sm font-semibold bg-uplife-600 text-white transition-all shadow-sm'
+            : 'portfolio-filter px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:border-uplife-300 transition-all';
+        });
+
+        const grid = document.getElementById('portfolio-grid');
+        const filtered = category === 'todos'
+          ? PORTFOLIO_ITEMS
+          : PORTFOLIO_ITEMS.filter((item) => item.category === category);
+
+        grid.innerHTML = filtered.map((item) => `
+          <article class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-card hover:shadow-soft hover:-translate-y-1 transition-all flex flex-col justify-between">
+            <div>
+              <!-- Cabeçalho visual do Case -->
+              <div class="h-36 bg-gradient-to-br ${item.accent} p-6 flex flex-col justify-between text-white relative overflow-hidden">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold">${item.categoryLabel}</span>
+                  <span class="px-3 py-1 rounded-full bg-white text-slate-900 text-xs font-extrabold">${item.metric}</span>
+                </div>
+                <div>
+                  <p class="text-xs text-white/80 font-medium">${item.segment}</p>
+                  <h3 class="text-xl font-extrabold tracking-tight">${item.title}</h3>
+                </div>
+              </div>
+
+              <!-- Descrição -->
+              <div class="p-6">
+                <p class="text-sm text-slate-600 leading-relaxed">${item.summary}</p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6">
+              <button type="button" onclick="openCaseModal('${item.id}')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-uplife-50 text-uplife-700 font-semibold text-sm border border-slate-200/80 hover:border-uplife-200 transition-colors">
+                Ver detalhes do case →
+              </button>
+            </div>
+          </article>
+        `).join('');
+      } catch (err) {
+        console.error('Erro ao renderizar portfólio:', err);
+      }
+    }
+
+    /**
+     * Abre modal com detalhes completos de um projeto do Portfólio
+     */
+    function openCaseModal(caseId) {
+      const item = PORTFOLIO_ITEMS.find((p) => p.id === caseId);
+      if (!item) return;
+
+      const body = document.getElementById('case-modal-body');
+      body.innerHTML = `
+        <div class="rounded-2xl bg-gradient-to-r ${item.accent} p-6 text-white">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold">${item.categoryLabel}</span>
+          <h3 id="case-modal-title" class="text-2xl font-extrabold mt-2">${item.title}</h3>
+          <p class="text-sm text-white/85">${item.segment} • Destaque: <strong>${item.metric}</strong></p>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">O Desafio</h4>
+            <p class="text-sm sm:text-base text-slate-700 mt-1 leading-relaxed">${item.challenge}</p>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Solução UpLife</h4>
+            <p class="text-sm sm:text-base text-slate-700 mt-1 leading-relaxed">${item.solution}</p>
+          </div>
+          <div class="rounded-2xl bg-uplife-50/70 border border-uplife-100 p-4">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-uplife-700 mb-2">Resultados Alcançados</h4>
+            <ul class="space-y-2 text-sm text-slate-800 font-medium">
+              ${item.results.map((r) => `<li class="flex items-center gap-2"><span class="text-uplife-600 font-bold">✓</span><span>${r}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+          <button type="button" onclick="closeCaseModal(); openSpecialistModal('${item.categoryLabel}');" class="flex-1 py-3.5 px-5 rounded-xl bg-uplife-600 hover:bg-uplife-700 text-white font-bold text-sm shadow-glow transition-colors">
+            Quero um resultado similar
+          </button>
+          <button type="button" onclick="closeCaseModal()" class="py-3.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">
+            Fechar
+          </button>
+        </div>
+      `;
+
+      document.getElementById('case-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCaseModal() {
+      document.getElementById('case-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * Acordeão do FAQ
+     */
+    function toggleFaq(index) {
+      const contents = document.querySelectorAll('.faq-content');
+      const icons = document.querySelectorAll('.faq-icon');
+      contents.forEach((content, idx) => {
+        if (idx === index) {
+          const willOpen = content.classList.contains('hidden');
+          content.classList.toggle('hidden');
+          icons[idx].textContent = willOpen ? '−' : '+';
+        } else {
+          content.classList.add('hidden');
+          icons[idx].textContent = '+';
+        }
+      });
+    }
+
+    /**
+     * Modal "Fale com um Especialista"
+     */
+    function openSpecialistModal(preselectedInterest = null) {
+      const modal = document.getElementById('specialist-modal');
+      document.getElementById('modal-form-container').classList.remove('hidden');
+      document.getElementById('modal-success-container').classList.add('hidden');
+      document.getElementById('modal-error').classList.add('hidden');
+
+      if (preselectedInterest) {
+        const select = document.getElementById('modal-interest');
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.toLowerCase().includes(preselectedInterest.toLowerCase()) ||
+              select.options[i].text.toLowerCase().includes(preselectedInterest.toLowerCase())) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeSpecialistModal() {
+      document.getElementById('specialist-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    /**
+     * Máscara brasileira para campos de telefone / WhatsApp
+     */
+    function maskPhone(input) {
+      let value = input.value.replace(/\D/g, '');
+      if (value.length > 11) value = value.slice(0, 11);
+      if (value.length > 6) {
+        input.value = `(${value.slice(0, 2)}) ${value.slice(2, 7)}-${value.slice(7)}`;
+      } else if (value.length > 2) {
+        input.value = `(${value.slice(0, 2)}) ${value.slice(2)}`;
+      } else if (value.length > 0) {
+        input.value = `(${value}`;
+      }
+    }
+
+    /**
+     * Envio e validação do formulário principal de Contato
+     */
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      try {
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const phone = document.getElementById('contact-phone').value.trim();
+        const solution = document.getElementById('contact-solution').value;
+        const errorBox = document.getElementById('contact-error');
+
+        errorBox.classList.add('hidden');
+
+        if (name.length < 2) {
+          errorBox.textContent = 'Por favor, informe seu nome completo.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errorBox.textContent = 'Por favor, informe um e-mail válido.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        if (phone.replace(/\D/g, '').length < 10) {
+          errorBox.textContent = 'Por favor, informe um número de WhatsApp ou telefone com DDD.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        // Exibe estado de confirmação
+        document.getElementById('contact-form').classList.add('hidden');
+        document.getElementById('contact-success-text').textContent =
+          `Obrigado, ${name}! Recebemos seu interesse em ${solution}. Um especialista da UpLife Sistemas retornará em breve pelo WhatsApp ${phone}.`;
+        document.getElementById('contact-success').classList.remove('hidden');
+
+        showToast('Solicitação enviada com sucesso!');
+      } catch (err) {
+        console.error('Erro no envio do formulário:', err);
+      }
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-success').classList.add('hidden');
+      document.getElementById('contact-form').classList.remove('hidden');
+    }
+
+    /**
+     * Envio do formulário rápido do Modal
+     */
+    function handleModalSubmit(event) {
+      event.preventDefault();
+      try {
+        const name = document.getElementById('modal-name').value.trim();
+        const phone = document.getElementById('modal-phone').value.trim();
+        const interest = document.getElementById('modal-interest').value;
+        const errorEl = document.getElementById('modal-error');
+
+        errorEl.classList.add('hidden');
+
+        if (name.length < 2) {
+          errorEl.textContent = 'Informe seu nome para continuarmos.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        if (phone.replace(/\D/g, '').length < 10) {
+          errorEl.textContent = 'Informe um WhatsApp válido com DDD.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        document.getElementById('modal-form-container').classList.add('hidden');
+        document.getElementById('modal-success-msg').textContent =
+          `Perfeito, ${name}! Nosso consultor especialista em "${interest}" chamará você no número ${phone}.`;
+        document.getElementById('modal-success-container').classList.remove('hidden');
+        document.getElementById('modal-lead-form').reset();
+        showToast('Pedido de contato registrado!');
+      } catch (err) {
+        console.error('Erro no modal:', err);
+      }
+    }
+
+    /**
+     * Copia texto para a área de transferência compatível com ambientes iframe
+     */
+    function copyText(text, successMsg) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(successMsg);
+      } catch (err) {
+        console.error('Não foi possível copiar o texto:', err);
+      }
+    }
+
+    /**
+     * Sistema elegante de notificações Toast
+     */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-semibold shadow-xl border border-slate-700 animate-fade-up';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+        setTimeout(() => toast.remove(), 320);
+      }, 3200);
+    }
+
+    /**
+     * Fecha modais ao pressionar ESC ou clicar fora do conteúdo
+     */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeSpecialistModal();
+        closeCaseModal();
+        closeMobileMenu();
+      }
+    });
+
+    document.getElementById('specialist-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'specialist-modal') closeSpecialistModal();
+    });
+
+    document.getElementById('case-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'case-modal') closeCaseModal();
+    });
+
+    /**
+     * Inicialização dos componentes dinâmicos ao carregar a página
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      selectDiagnostic('marketplace');
+      filterPortfolio('todos');
+      updateActiveNav('home', 'top');
+    });
+  </script>
+</body>
+</html>
